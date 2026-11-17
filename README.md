@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/logo.png" alt="Cerberus logo" width="150" />
+<img src="docs/images/logo.png" alt="Cerberus logo" width="350" />
 
 # CERBERUS
 
