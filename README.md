@@ -17,6 +17,9 @@
 ![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)
 
 [Overview](#overview) · [Architecture](#architecture) · [Quick Start](#quick-start) · [API](#api-reference) · [Dashboards](#grafana-dashboards-and-alerts) · [Roadmap](#roadmap)
+<br/>
+
+</div>
 
 ---
 
