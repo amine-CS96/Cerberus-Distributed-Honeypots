@@ -20,7 +20,6 @@
 
 <br/>
 
-<img src="docs/images/dashboard.png" alt="Cerberus Security Operations Center dashboard" width="900" />
 
 </div>
 
