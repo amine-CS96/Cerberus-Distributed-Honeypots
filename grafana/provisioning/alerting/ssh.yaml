@@ -1,0 +1,61 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: cerberus-alerts
+    folder: Cerberus
+    interval: 1m
+    rules:
+      - uid: ssh-bruteforce-yaml
+        title: SSH Bruteforce YAML
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: dfqqj34znf30gb
+            model:
+              editorMode: code
+              format: table
+              rawQuery: true
+              rawSql: "SELECT COUNT(*) as value FROM security_events WHERE vector = 'ssh' AND timestamp > now() - interval '5 minutes' GROUP BY source_ip HAVING COUNT(*) > 3"
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: reduce
+              expression: A
+              reducer: last
+              datasource:
+                uid: __expr__
+                type: __expr__
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              datasource:
+                uid: __expr__
+                type: __expr__
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0]
+                  operator:
+                    type: and
+                  query:
+                    params: [C]
+                  reducer:
+                    type: last
+                  type: query
+        for: 1m
+        noDataState: NoData
+        execErrState: Error
+        annotations:
+          summary: "SSH Bruteforce YAML — +3 attempts in 5 min"
+        labels:
+          severity: critical
+        isPaused: false

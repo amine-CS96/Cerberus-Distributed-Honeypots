@@ -1,0 +1,23 @@
+# Secrets
+.env
+*.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Go
+core-api/core-api
+core-api/*.exe
+
+# DATA and Logs
+*.log
+*.db
+.bridge_position
+.bridge_logsize
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db

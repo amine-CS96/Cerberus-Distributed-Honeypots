@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg14
+    container_name: cerberus-db
+    environment:
+      POSTGRES_DB: cerberus
+      POSTGRES_USER: cerberus_user
+      POSTGRES_PASSWORD: cerberus_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cerberus_user -d cerberus"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cerberus-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: cerberus-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin123
+    volumes:
+      - .grafana_data:/var/lib/grafana
+      - ../grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - cerberus-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  grafana_data:
+
+networks:
+  cerberus-network:
+    driver: bridge

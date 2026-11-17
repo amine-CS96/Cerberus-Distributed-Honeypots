@@ -1,0 +1,11 @@
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+
+>>>>>>> 527d89ae4e9f2d05575bfd69a72ece1a0c14e37e
+Flask==3.0.2
+requests==2.31.0
+=======
+paramiko==3.4.0
+requests==2.31.0
+>>>>>>> ec24feb (Update SSH and HTTP honeypot sensors)

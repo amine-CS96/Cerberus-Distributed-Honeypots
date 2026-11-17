@@ -1,0 +1,49 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: multiservice-attack
+    folder: General
+    interval: 10m
+    rules:
+      - uid: multiservice-attack
+        title: Multi-Service Attack Detected
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: dfqqj34znf30gb
+            model:
+              rawSql: |
+                SELECT COUNT(*) as multi_service_attackers
+                FROM (
+                  SELECT source_ip
+                  FROM security_events
+                  WHERE timestamp > NOW() - INTERVAL '10 minutes'
+                  GROUP BY source_ip
+                  HAVING COUNT(DISTINCT vector) > 1
+                ) as attackers
+              format: table
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              expression: A
+              type: reduce
+              reducer: last
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              expression: B
+              type: threshold
+              conditions:
+                - evaluator:
+                    params: [0]
+                    type: gt
+        noDataState: NoData
+        execErrState: Error
+        for: 10m
+        labels:
+          alert_type: coordinated_attack
+          team: security
